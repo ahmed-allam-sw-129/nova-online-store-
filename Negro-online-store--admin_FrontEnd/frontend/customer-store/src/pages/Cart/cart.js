@@ -106,7 +106,7 @@
               const order = await NovaAPI.orders.create({ items: cart.items(), totals: t });
               modal.close();
               cart.clear(); render();
-              toast(`Simulated order ${order.id || ""} placed`.trim());
+              toast(`Order ${order.orderReference || order.orderId || ""} placed successfully!`.trim());
             } catch (err) {
               btn.disabled = false; btn.classList.remove("is-loading");
               toast(err.message);

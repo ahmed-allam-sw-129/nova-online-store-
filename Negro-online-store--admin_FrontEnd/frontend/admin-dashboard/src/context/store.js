@@ -1,10 +1,23 @@
 /* Shared data for every page. Without a backend it lives in sessionStorage ("changes last this session only"). */
 const Store = {
   d: { products: [], categories: [], orders: [], payments: [], customers: [] },
-  async load() {
+async load() {
     const c = sessionStorage.getItem("nova_admin_data");
-    if (c && !Http.connected) { this.d = JSON.parse(c); return; }
-    const [products, categories, orders, payments, customers] = await Promise.all([productApi.list(), categoryApi.list(), orderApi.list(), paymentApi.list(), customerApi.list()]);
+    if (c && !Http.connected) {
+      this.d = JSON.parse(c);
+      if (CONFIG.ORDERS_API_URL) {
+        this.d.orders = await orderApi.list();
+        this.persist();
+      }
+      return;
+    }
+    const [products, categories, orders, payments, customers] = await Promise.all([
+      productApi.list(),
+      categoryApi.list(),
+      orderApi.list(),
+      paymentApi.list(),
+      customerApi.list(),
+    ]);
     this.d = { products, categories, orders, payments, customers };
     this.persist();
   },
