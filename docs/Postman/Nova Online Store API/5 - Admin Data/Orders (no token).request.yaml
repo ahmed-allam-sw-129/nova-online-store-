@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{adminUrl}}/api/admin/orders"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is one of [401, 403]", () => pm.expect([401, 403]).to.include(pm.response.code));
+    language: text/javascript
+order: 5000

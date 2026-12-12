@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{adminUrl}}/api/admin/categories"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Postman Category {{$timestamp}}",
+      "imageUrl": "https://example.com/c.png"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", () => pm.response.to.have.status(201));
+      const c = pm.response.json();
+      pm.test("Has categoryId", () => pm.expect(c.categoryId).to.be.a("number"));
+      pm.test("Name saved", () => pm.expect(c.name).to.include("Postman Category"));
+      pm.collectionVariables.set("categoryId", c.categoryId);
+    language: text/javascript
+order: 3000

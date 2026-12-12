@@ -1,0 +1,18 @@
+$kind: http-request
+description: Start Eureka, admin-service and customers-service first. Both services should show up here.
+url: "{{eurekaUrl}}/eureka/apps"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Responds in under 2000 ms", () => pm.expect(pm.response.responseTime).to.be.below(2000));
+      const apps = [].concat(pm.response.json().applications.application || []).map(a => a.name);
+      pm.test("ADMIN-SERVICE is registered", () => pm.expect(apps).to.include("ADMIN-SERVICE"));
+      pm.test("CUSTOMERS-SERVICE is registered", () => pm.expect(apps).to.include("CUSTOMERS-SERVICE"));
+    language: text/javascript
+order: 1000

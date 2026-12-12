@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{adminUrl}}/api/admin/categories"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Responds in under 2000 ms", () => pm.expect(pm.response.responseTime).to.be.below(2000));
+      pm.test("Body is an array", () => pm.expect(pm.response.json()).to.be.an("array"));
+    language: text/javascript
+order: 1000

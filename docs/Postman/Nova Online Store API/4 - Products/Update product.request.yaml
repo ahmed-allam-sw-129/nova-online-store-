@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{adminUrl}}/api/admin/products/{{productId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "categoryId": {{categoryId}},
+      "name": "Postman Product (updated)",
+      "description": "Created from Postman",
+      "price": 39.99,
+      "oldPrice": 59.99,
+      "imageUrl": "https://example.com/p.png",
+      "badge": "New",
+      "stockQuantity": 5,
+      "isActive": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Name updated", () => pm.expect(pm.response.json().name).to.eql("Postman Product (updated)"));
+      pm.test("Stock updated", () => pm.expect(pm.response.json().stockQuantity).to.eql(5));
+    language: text/javascript
+order: 7000

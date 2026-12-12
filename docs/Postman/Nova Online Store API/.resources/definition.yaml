@@ -1,0 +1,12 @@
+$kind: collection
+description: |-
+  Run order: 1 Eureka -> 2 Admin Auth (Login) -> 3 Categories -> 4 Products -> 5 Admin Data -> 6 Customers -> 7 Customers (as admin).
+  Select the 'Nova - Local' environment first. Tokens and ids are stored automatically by the test scripts.
+variables:
+  adminToken: ""
+  customerToken: ""
+  categoryId: ""
+  productId: ""
+  customerId: ""
+  customerEmail: ""
+  customerPassword: ""

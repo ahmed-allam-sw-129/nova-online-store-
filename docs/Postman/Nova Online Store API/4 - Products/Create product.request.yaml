@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{adminUrl}}/api/admin/products"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "categoryId": {{categoryId}},
+      "name": "Postman Product",
+      "description": "Created from Postman",
+      "price": 49.99,
+      "oldPrice": 59.99,
+      "imageUrl": "https://example.com/p.png",
+      "badge": "New",
+      "stockQuantity": 10,
+      "isActive": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", () => pm.response.to.have.status(201));
+      const p = pm.response.json();
+      pm.test("Has productId", () => pm.expect(p.productId).to.be.a("number"));
+      pm.test("Price saved", () => pm.expect(Number(p.price)).to.eql(49.99));
+      pm.test("Linked to the category", () => pm.expect(p.categoryId).to.eql(Number(pm.collectionVariables.get("categoryId"))));
+      pm.collectionVariables.set("productId", p.productId);
+    language: text/javascript
+order: 3000

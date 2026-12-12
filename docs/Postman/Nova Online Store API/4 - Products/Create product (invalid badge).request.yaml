@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{adminUrl}}/api/admin/products"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "categoryId": {{categoryId}},
+      "name": "Postman Product",
+      "description": "Created from Postman",
+      "price": 49.99,
+      "oldPrice": 59.99,
+      "imageUrl": "https://example.com/p.png",
+      "badge": "Hot",
+      "stockQuantity": 10,
+      "isActive": true
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 400", () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 5000

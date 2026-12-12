@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{adminUrl}}/api/admin/categories/{{categoryId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Postman Category (updated)",
+      "imageUrl": "https://example.com/c2.png"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Name updated", () => pm.expect(pm.response.json().name).to.eql("Postman Category (updated)"));
+    language: text/javascript
+order: 6000

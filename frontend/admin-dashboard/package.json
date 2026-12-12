@@ -1,0 +1,1 @@
+{"name":"nova-admin-dashboard","private":true,"version":"1.0.0","description":"Nova Store admin dashboard (HTML/CSS/vanilla JS)","scripts":{"start":"npx serve . -l 5173"}}

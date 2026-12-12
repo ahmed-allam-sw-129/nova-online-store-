@@ -1,0 +1,9 @@
+$kind: http-request
+name: Get deactivated / unknown id
+url: "{{customerUrl}}/api/customers/999999"
+method: GET
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 404", () => pm.response.to.have.status(404));
+    language: text/javascript
+order: 4000

@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{customerUrl}}/api/customers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Postman User",
+      "email": "{{customerEmail}}",
+      "phone": "01000000000",
+      "password": "{{customerPassword}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      pm.collectionVariables.set("customerEmail", `postman_${Date.now()}@nova.test`);
+      pm.collectionVariables.set("customerPassword", "Passw0rd!123");
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", () => pm.response.to.have.status(201));
+      const c = pm.response.json();
+      pm.test("Has id", () => pm.expect(c.id).to.be.a("number"));
+      pm.test("Email saved", () => pm.expect(c.email).to.eql(pm.collectionVariables.get("customerEmail")));
+      pm.test("Password is not returned", () => pm.expect(c).to.not.have.property("password"));
+      pm.collectionVariables.set("customerId", c.id);
+    language: text/javascript
+order: 1000

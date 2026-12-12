@@ -1,0 +1,9 @@
+$kind: collection
+description: Needs the admin token (run '2 - Admin Auth > Login (admin)' first). customers-service accepts admin tokens because both services share the JWT secret.
+auth:
+  - id: 49dd8043-6e57-4ab0-aa47-d209ba76457e
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{adminToken}}"
+order: 7000
