@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Nova Store</title>
+  <link rel="icon" href="public/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/assets/css/style.css">
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+
+  <main>
+    <div class="narrow contact-page">
+      <h1>We’re here to help.</h1>
+      <p class="lead">Questions about a find or your order? Say hello at <a href="mailto:hello@novastore.com">hello@novastore.com</a> or <a href="tel:+15550123456">+1 (555) 012-3456</a>.</p>
+
+      <form id="contact-form" novalidate>
+        <div class="form-field">
+          <label for="c-name">Your name</label>
+          <input class="input" id="c-name" name="name" type="text" autocomplete="name" required>
+          <p class="field-error" role="alert"></p>
+        </div>
+        <div class="form-field">
+          <label for="c-email">Email</label>
+          <input class="input" id="c-email" name="email" type="email" autocomplete="email" required>
+          <p class="field-error" role="alert"></p>
+        </div>
+        <div class="form-field">
+          <label for="c-message">Message</label>
+          <textarea class="textarea" id="c-message" name="message" required></textarea>
+          <p class="field-error" role="alert"></p>
+        </div>
+        <button class="btn btn-primary" type="submit">Send message</button>
+      </form>
+
+      <div class="form-success" id="contact-success" tabindex="-1" hidden>
+        <h2>Thanks, <span data-name></span>. Your message is in.</h2>
+        <p>Thanks for reaching out. Your details checked out and the form is working.</p>
+        <small>Demo notice: no backend is connected, so this message was not actually delivered. Connect <code>NovaAPI.contact.send()</code> to enable delivery.</small>
+        <button class="btn btn-ghost btn-sm" id="contact-again" type="button">Send another message</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="src/utils/products.js"></script>
+  <script src="src/services/api.js"></script>
+  <script src="src/main.js"></script>
+  <script src="src/pages/Contact/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="c62eaa5a-ee3a-4c14-a6d7-9746860446b0" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/AdminServiceApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/config/SecurityConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/controller/AuthController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/controller/CategoryController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/controller/ProductController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/dto/ApiErrorResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/dto/AuthResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/dto/CategoryRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/dto/CategoryResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/dto/LoginRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/dto/ProductRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/dto/ProductResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/entity/Admin.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/entity/Category.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/entity/Product.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/exception/BadRequestException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/exception/ResourceNotFoundException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/repository/AdminRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/repository/CategoryRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/repository/ProductRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/security/JwtAuthFilter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/security/JwtService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/service/AuthService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/service/CategoryService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/java/com/example/admin_service/service/ProductService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/admin-service/src/main/resources/application.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/admin-dashboard/src/services/categoryApi.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../landing_page/coffelandingpage.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../README.md" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="jar://$APPLICATION_HOME_DIR$/plugins/maven-plugin/lib/intellij.maven.jar!/schemas/maven-4.0.0.xsd" root0="SKIP_INSPECTION" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="workOffline" value="true" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0000000000000075" />
+      <entry key="S60" value="1.000000104274565" />
+      <entry key="M2" value="1.0004590844044945" />
+      <entry key="M5" value="1.09027391817883" />
+      <entry key="M10" value="1.5803852385692525" />
+      <entry key="M15" value="2.0956449121813883" />
+      <entry key="M30" value="3.0849822693659585" />
+      <entry key="H1" value="3.8849594518820445" />
+      <entry key="H2" value="4.396171124357153" />
+      <entry key="H4" value="4.685506892228427" />
+      <entry key="D1" value="4.945745227870004" />
+      <entry key="W1" value="4.992203020885164" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="8.449824768794079E-15" />
+      <entry key="MS500" value="0.0015323908162045907" />
+      <entry key="S2" value="0.19785288399971326" />
+      <entry key="S5" value="0.5230424698962646" />
+      <entry key="S10" value="0.7232167516701093" />
+      <entry key="S30" value="0.8976137410834042" />
+      <entry key="S60" value="0.9474248984776185" />
+      <entry key="M2" value="0.9738156399778652" />
+      <entry key="M5" value="1.07939928506953" />
+      <entry key="M10" value="1.5744836016618313" />
+      <entry key="M15" value="2.0913603603214677" />
+      <entry key="M30" value="3.0824864144645163" />
+      <entry key="H1" value="3.883563475061256" />
+      <entry key="H2" value="4.395424995162559" />
+      <entry key="H4" value="4.685120084738956" />
+      <entry key="D1" value="4.945678688778134" />
+      <entry key="W1" value="4.992193462331098" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3NBqYp0ulG4AKkh7waVYzAsxlrM" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.AdminServiceApplication.executor": "Run",
+    "JavaScript Debug.index.html.executor": "Run",
+    "Maven.nova-backend [clean].executor": "Run",
+    "Maven.nova-backend [compile].executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.AdminServiceApplication.executor": "Run",
+    "Spring Boot.CustomerServiceApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/dev apps/projects/Nova-online-store",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.14550781",
+    "project.structure.side.proportion": "0.4229885",
+    "settings.editor.selected.configurable": "project.propDebugger"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="c62eaa5a-ee3a-4c14-a6d7-9746860446b0" name="Changes" comment="" />
+      <created>1796730860897</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796730860897</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>
