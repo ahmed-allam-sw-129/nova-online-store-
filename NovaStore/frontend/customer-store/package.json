@@ -1,0 +1,9 @@
+{
+  "name": "customer-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nova Store customer frontend (HTML/CSS/vanilla JS)",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
