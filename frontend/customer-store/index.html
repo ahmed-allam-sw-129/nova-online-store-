@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova Store — Good finds. Better everyday.</title>
+  <meta name="description" content="Nova Store: thoughtfully selected tech, accessories and everyday essentials.">
+  <link rel="icon" href="public/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/assets/css/style.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main>
+    <div class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-media"><img src="src/assets/images/hero.jpg" alt="Cream wireless headphones resting on a travertine block" width="839" height="557"></div>
+        <div class="hero-body">
+          <span class="hero-pill">Everyday essentials. Elevated.</span>
+          <h1 id="hero-title">Good finds.<br>Better everyday.</h1>
+          <p class="hero-copy">Discover thoughtfully selected tech, accessories, and everyday essentials. Made for the way you live.</p>
+          <a class="btn btn-primary" href="shop.html">Shop the collection <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          <div class="hero-proof">
+            <img src="src/assets/images/avatars.png" alt="" width="78" height="33">
+            <div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><br>Loved by <strong>2,000+</strong> happy customers</div>
+          </div>
+        </div>
+        <button class="hero-card" id="hero-card" type="button">
+          <small>Sound good. Feel good.</small>
+          <strong>Studio Wireless <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></strong>
+        </button>
+      </section>
+
+      <div class="trust" aria-label="Our promises">
+        <div class="trust-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><div><strong>Free shipping</strong><span>On all orders over $75</span></div></div>
+        <div class="trust-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3 8 7.5 9.5 4.5-1.5 7.5-5.1 7.5-9.5V6z"/><path d="m8.8 12 2.4 2.4 4.2-4.6"/></svg><div><strong>Secure checkout</strong><span>Shop with confidence</span></div></div>
+        <div class="trust-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><div><strong>Easy returns</strong><span>Hassle-free, within 30 days</span></div></div>
+        <div class="trust-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><div><strong>Here to help</strong><span>Friendly, reliable support</span></div></div>
+      </div>
+
+      <section class="section" data-reveal aria-labelledby="cat-title">
+        <div class="section-head">
+          <div><h2 id="cat-title">Shop by category</h2><p>Find a little something for every part of your day.</p></div>
+          <a class="link-arrow" href="shop.html?view=categories">View all <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </section>
+
+      <section class="section" data-reveal aria-labelledby="feat-title">
+        <div class="section-head">
+          <div><h2 id="feat-title">Your next favorite, right here.</h2><p>The good stuff. Handpicked for you.</p></div>
+          <a class="link-arrow" href="shop.html">View all <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="product-grid cols-4" id="featured-grid"></div>
+      </section>
+
+      <section class="promo" data-reveal aria-labelledby="promo-title">
+        <div>
+          <span class="eyebrow">More finds. Less spend.</span>
+          <h2 id="promo-title">Little upgrades. Big difference.</h2>
+          <p>Save up to 30% on everyday favorites. While they last.</p>
+        </div>
+        <a class="btn btn-primary" href="shop.html?sort=price-asc">Explore the offers <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </section>
+
+      <section class="section" data-reveal aria-labelledby="more-title">
+        <div class="section-head">
+          <div><h2 id="more-title">Tried, loved, and coming back for more.</h2><p>Meet the best sellers for a reason.</p></div>
+          <a class="link-arrow" href="shop.html">View all <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="product-grid cols-4" id="more-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="src/utils/products.js"></script>
+  <script src="src/services/api.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+# local env files with real secrets (keep the committed .env templates empty)
+.env.local
+# Java / Spring
+target/
+*.class
+.idea/
+.vscode/

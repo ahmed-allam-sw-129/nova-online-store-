@@ -1,0 +1,179 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    container_name: nova-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${DB_PASSWORD:-Nova@12345}"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    volumes:
+      - nova_mssql_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-C", "-S", "localhost", "-U", "sa", "-P", "${DB_PASSWORD:-Nova@12345}", "-Q", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+    networks:
+      - nova-net
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    container_name: nova-db-init
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      DB_HOST: sqlserver
+      DB_USERNAME: sa
+      MSSQL_SA_PASSWORD: "${DB_PASSWORD:-Nova@12345}"
+    volumes:
+      - ./database:/scripts:ro
+    entrypoint: ["/bin/bash", "/scripts/init.sh"]
+    restart: "no"
+    networks:
+      - nova-net
+
+  eureka-server:
+    build:
+      context: ./eureka-server
+    container_name: nova-eureka-server
+    ports:
+      - "8761:8761"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8761/ >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    networks:
+      - nova-net
+
+  admin-service:
+    build:
+      context: ./admin-service
+    container_name: nova-admin-service
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      eureka-server:
+        condition: service_healthy
+    environment:
+      DB_HOST: sqlserver
+      DB_USERNAME: sa
+      DB_PASSWORD: "${DB_PASSWORD:-Nova@12345}"
+      JWT_SECRET: "${JWT_SECRET:-nova-super-secret-key-change-me-at-least-32-chars}"
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    ports:
+      - "8085:8085"
+    networks:
+      - nova-net
+
+  customers-service:
+    build:
+      context: ./customers-service
+    container_name: nova-customers-service
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      eureka-server:
+        condition: service_healthy
+    environment:
+      DB_HOST: sqlserver
+      DB_USERNAME: sa
+      DB_PASSWORD: "${DB_PASSWORD:-Nova@12345}"
+      JWT_SECRET: "${JWT_SECRET:-nova-super-secret-key-change-me-at-least-32-chars}"
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    ports:
+      - "8081:8081"
+    networks:
+      - nova-net
+
+  orders-service:
+    build:
+      context: ./orders-service
+    container_name: nova-orders-service
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      eureka-server:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: integrated
+      DB_HOST: sqlserver
+      DB_USERNAME: sa
+      DB_PASSWORD: "${DB_PASSWORD:-Nova@12345}"
+      JWT_SECRET: "${JWT_SECRET:-nova-super-secret-key-change-me-at-least-32-chars}"
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    ports:
+      - "8083:8083"
+    networks:
+      - nova-net
+
+  payment-service:
+    build:
+      context: ./payment-service
+    container_name: nova-payment-service
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      eureka-server:
+        condition: service_healthy
+    environment:
+      DB_HOST: sqlserver
+      DB_USERNAME: sa
+      DB_PASSWORD: "${DB_PASSWORD:-Nova@12345}"
+      JWT_SECRET: "${JWT_SECRET:-nova-super-secret-key-change-me-at-least-32-chars}"
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    ports:
+      - "8084:8084"
+    networks:
+      - nova-net
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+    container_name: nova-api-gateway
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+    environment:
+      JWT_SECRET: "${JWT_SECRET:-nova-super-secret-key-change-me-at-least-32-chars}"
+      EUREKA_URL: http://eureka-server:8761/eureka/
+    ports:
+      - "8080:8080"
+    networks:
+      - nova-net
+
+  customer-store:
+    build:
+      context: ./frontend/customer-store
+    container_name: nova-customer-store
+    depends_on:
+      - api-gateway
+    ports:
+      - "3000:80"
+    networks:
+      - nova-net
+
+  admin-dashboard:
+    build:
+      context: ./frontend/admin-dashboard
+    container_name: nova-admin-dashboard
+    depends_on:
+      - api-gateway
+    ports:
+      - "5173:80"
+    networks:
+      - nova-net
+
+volumes:
+  nova_mssql_data:
+
+networks:
+  nova-net:
+    driver: bridge
