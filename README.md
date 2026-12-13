@@ -1,6 +1,13 @@
 <<<<<<< HEAD
 # swe2_project
 =======
+> **Note for Reviewers / Team Contributions:**  
+> This `master` branch contains the final integrated microservices platform. To inspect individual team members' work, standalone modules, or development history, please switch between the repository branches:
+> ```bash
+> git fetch --all
+> git branch -r                  # List all remote branches
+> git checkout <branch-name>     # Switch to a specific member's branch
+> ```
 # Nova Online Store
 
 Microservices e-commerce platform built with Spring Boot, Spring Cloud (Eureka + API Gateway), SQL Server, Docker Compose, and two vanilla HTML/CSS/JS frontends.
